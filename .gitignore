@@ -12,3 +12,10 @@ model_repository/
 
 # Datasets
 dataset/
+
+# Prefect
+prefect_home/
+
+# MLflow
+mlruns/
+mlartifacts/
