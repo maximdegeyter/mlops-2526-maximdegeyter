@@ -9,3 +9,6 @@ venv/
 
 # Model files
 model_repository/
+
+# Datasets
+dataset/
