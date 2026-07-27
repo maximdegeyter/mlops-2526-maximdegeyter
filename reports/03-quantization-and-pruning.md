@@ -1,8 +1,9 @@
 # Lab 3: Quantization and Pruning 
 
-**Student:** Maxim De Geyter  
-**Course:** MLOps  
-**Academic Year:** 2025–2026  
+## Student information
+
+- Student name: Maxim De Geyter
+- Student code: 410537md
 
 ---
 
