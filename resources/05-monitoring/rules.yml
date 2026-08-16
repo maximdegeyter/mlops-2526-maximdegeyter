@@ -1,0 +1,19 @@
+groups:
+  - name: example
+    rules:
+      - alert: ModelMockHighAccuracy
+        expr: model_result > 0.75
+        annotations:
+          summary: "Model mock accuracy is very high"
+          description: "Model mock accuracy is very high at {{ $value }}"
+
+  - name: node-exporter-alerts
+    rules:
+      - alert: HighCpuUsage
+        expr: 100 - (avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[1m])) * 100) > 90
+        for: 3m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Hoge CPU belasting op {{ $labels.instance }}"
+          description: "De CPU van de target is al meer dan 3 minuten hoger dan 90%."

@@ -54,3 +54,28 @@ Simple workflow for a personal project without other contributors:
 | Wrap model for pruning                 | `tfmot.sparsity.keras.prune_low_magnitude(model, pruning_schedule=schedule)`          |
 | Pruning callback (for `fit()`)         | `callbacks = [tfmot.sparsity.keras.UpdatePruningStep()]`                              |
 | Strip pruning wrappers before save     | `model_for_export = tfmot.sparsity.keras.strip_pruning(model_for_pruning)`            |
+
+# Hyperparameter tuning (KerasTuner)
+| Task                                    | Command                                                                    |
+| :-------------------------------------- | :------------------------------------------------------------------------- |
+| Define Integer hyperparameter           | `hp.Int("units", min_value=32, max_value=512, step=32)`                    |
+| Define Choice hyperparameter            | `hp.Choice("learning_rate", values=[1e-2, 1e-3, 1e-4])`                    |
+| Retrieve existing hp (e.g., in `fit()`) | `hp.get("parameter_name")`                                                 |
+| Init RandomSearch Tuner                 | `tuner = kt.RandomSearch(build_model, objective="val_loss", max_trials=5)` |
+| Force tuner to ignore previous runs     | Use `overwrite=True` inside the Tuner initialization                       |
+| Start hyperparameter search             | `tuner.search(x_train, y_train, epochs=5, validation_split=0.2)`           |
+| Get best hyperparameters                | `best_hps = tuner.get_best_hyperparameters(num_trials=1)[0]`               |
+| Get best trained model                  | `best_model = tuner.get_best_models(num_models=1)[0]`                      |
+| Add TensorBoard callback                | `callbacks=[keras.callbacks.TensorBoard("tb_logs")]`                       |
+| Open TensorBoard in notebook            | `%load_ext tensorboard` followed by `%tensorboard --logdir tb_logs`        |
+
+## Monitoring
+
+| Task                                          | Command / Concept                                                                     |
+| :-------------------------------------------- | :------------------------------------------------------------------------------------ |
+| Special Docker URL to reach host network      | `host.docker.internal`                                                                |
+| Start CPU stress test (2 cores, 5 minuten)    | `stress-ng --cpu 2 --timeout 300s`                                                    |
+| Monitor CPU/RAM usage visually in terminal    | `htop` (of `btop`)                                                                    |
+| Search for a package (AlmaLinux/RHEL)         | `dnf search PACKAGE_NAME`                                                             |
+| Install a package (AlmaLinux/RHEL)            | `sudo dnf install PACKAGE_NAME`                                                       |
+| Secure copy (Transfer file to VM)             | `scp PATH`                                                                            |

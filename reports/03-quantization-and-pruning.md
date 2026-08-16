@@ -3,7 +3,7 @@
 ## Student information
 
 - Student name: Maxim De Geyter
-- Student code: 410537md
+- Student code: 202410537
 
 ---
 

@@ -1,0 +1,12 @@
+route:
+  group_by: ['alertname']
+  group_wait: 0s
+  group_interval: 1s
+  repeat_interval: 1h
+  receiver: 'discord'
+
+receivers:
+  - name: 'discord'
+    discord_configs:
+      - webhook_url: 'https://discord.com/api/webhooks/1538171092764721164/qE0jlgXNAnGiNdoFznTWMfvfsOXZlsqTshLBXGSqHw255h8yi3c9OoV2lo57bXRhcJD3'
+        send_resolved: true
