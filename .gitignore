@@ -19,3 +19,6 @@ prefect_home/
 # MLflow
 mlruns/
 mlartifacts/
+
+# Keras files
+*.keras
